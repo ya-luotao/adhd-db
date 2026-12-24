@@ -20,7 +20,9 @@ export function normalizePagePath(path: string): string {
     return '/';
   }
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  const [pathname, rest = ''] = normalized.split(/(?=[?#])/);
+  const suffixIndex = normalized.search(/[?#]/);
+  const pathname = suffixIndex === -1 ? normalized : normalized.slice(0, suffixIndex);
+  const rest = suffixIndex === -1 ? '' : normalized.slice(suffixIndex);
   if (pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(pathname)) {
     return `${pathname}${rest}`;
   }
