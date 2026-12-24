@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getDrugs, getRegions, getCategoryList, getLocalizedValue } from '../../lib/data';
+import { SITE_URL } from '../../lib/site';
 
 export const prerender = true;
 
@@ -100,7 +101,7 @@ REST API可通过 \`/api/v1/\` 访问:
 
 ## 联系方式
 
-- 网站: https://adhd-db.com
+- 网站: ${SITE_URL}
 - GitHub: https://github.com/ya-luotao/adhd-db
 `;
 

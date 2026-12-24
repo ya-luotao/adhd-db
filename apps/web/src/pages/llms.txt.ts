@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getDrugs, getRegions, getCategoryList, getLocalizedValue } from '../lib/data';
+import { SITE_URL } from '../lib/site';
 
 export const prerender = true;
 
@@ -100,7 +101,7 @@ Open source database. Data is provided for informational purposes only and shoul
 
 ## Contact
 
-- Website: https://adhd-db.com
+- Website: ${SITE_URL}
 - GitHub: https://github.com/ya-luotao/adhd-db
 `;
 

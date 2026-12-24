@@ -1,6 +1,7 @@
 ---
 import { getDrugs, getLocalizedValue, getRegions } from '../../lib/data';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/utils';
+import SEO from '../../components/SEO.astro';
 import '../../styles/tokens.css';
 
 export const prerender = true;
@@ -22,6 +23,8 @@ const alternates = [
   { lang: 'ja', path: '/ja/' },
   { lang: 'zh-TW', path: '/zh-TW/' },
 ];
+
+const canonicalPath = alternates.find(a => a.lang === lang)?.path || '/';
 ---
 
 <!doctype html>
@@ -35,9 +38,13 @@ const alternates = [
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <meta name="generator" content={Astro.generator} />
     <title>ADHD-DB | Global ADHD Medication Database</title>
-    {alternates.map(({ lang: l, path }) => (
-      <link rel="alternate" hreflang={l} href={path} />
-    ))}
+    <SEO
+      title="ADHD-DB | Global ADHD Medication Database"
+      description={t('home.description')}
+      lang={lang}
+      canonicalUrl={canonicalPath}
+      alternates={alternates}
+    />
   </head>
   <body>
     <div class="page">

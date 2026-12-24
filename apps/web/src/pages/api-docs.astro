@@ -2,15 +2,16 @@
 import DatabaseLayout from '../layouts/DatabaseLayout.astro';
 import { getLangFromUrl } from '../i18n/utils';
 import { getDrugs } from '../lib/data';
+import { SITE_URL } from '../lib/site';
 
 export const prerender = true;
 
 const lang = getLangFromUrl(Astro.url);
 const drugs = getDrugs();
-const baseUrl = import.meta.env.SITE || 'https://adhddb.org';
+const baseUrl = SITE_URL;
 ---
 
-<DatabaseLayout title="API Documentation" activeTable="api">
+<DatabaseLayout title="API Documentation" activeTable="api" hasLocalizedAlternates={false}>
   <div class="api-docs">
     <header class="page-header">
       <h1 class="page-title">API</h1>

@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { getDrugs, getLocalizedValue, getCategoryList } from '../lib/data';
+import { SITE_URL, toAssetUrl, toCanonicalUrl } from '../lib/site';
 import SEO from '../components/SEO.astro';
 import '../styles/tokens.css';
 
@@ -11,9 +12,10 @@ interface Props {
   activeDrugId?: string;
   ogType?: 'website' | 'article';
   structuredData?: object | object[];
+  hasLocalizedAlternates?: boolean;
 }
 
-const { title, description, activeTable = 'drugs', activeDrugId, ogType = 'website', structuredData } = Astro.props;
+const { title, description, activeTable = 'drugs', activeDrugId, ogType = 'website', structuredData, hasLocalizedAlternates = true } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const drugs = getDrugs();
@@ -53,8 +55,8 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'ADHD-DB',
-  url: 'https://adhd-db.com',
-  logo: 'https://adhd-db.com/favicon.svg',
+  url: SITE_URL,
+  logo: toAssetUrl('/favicon.svg'),
   description: 'A comprehensive database of ADHD-related information with multi-region regulatory data.',
 };
 
@@ -64,7 +66,7 @@ const medicalWebPageSchema = {
   '@type': 'MedicalWebPage',
   name: title,
   description: pageDescription,
-  url: `https://adhd-db.com${canonicalPath}`,
+  url: toCanonicalUrl(canonicalPath),
   inLanguage: lang === 'zh' ? 'zh-Hans' : lang === 'zh-TW' ? 'zh-Hant' : lang,
   audience: {
     '@type': 'MedicalAudience',
@@ -106,7 +108,7 @@ const allStructuredData = structuredData
       description={pageDescription}
       lang={lang}
       canonicalUrl={canonicalPath}
-      alternates={alternates}
+      alternates={hasLocalizedAlternates ? alternates : []}
       ogType={ogType}
       structuredData={allStructuredData}
     />

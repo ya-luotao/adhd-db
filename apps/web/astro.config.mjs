@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://adhd-db.com',
+  site: 'https://adhddb.org',
   output: 'server',
   adapter: cloudflare({
     platformProxy: {

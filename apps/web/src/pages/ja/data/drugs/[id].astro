@@ -2,6 +2,7 @@
 import DatabaseLayout from '../../../../layouts/DatabaseLayout.astro';
 import GlossaryText from '../../../../components/GlossaryText.astro';
 import { getDrugs, getDrugRaw, getLocalizedValue, getLocalizedArray, type TravelStatus } from '../../../../lib/data';
+import { toCanonicalUrl } from '../../../../lib/site';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../../../i18n/utils';
 
 // Prerender all routes at build time (required for Cloudflare Workers)
@@ -85,19 +86,19 @@ const breadcrumbStructuredData = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://adhd-db.com',
+      item: toCanonicalUrl(getLocalizedPath('/', lang)),
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: t('drugs.title'),
-      item: `https://adhd-db.com${getLocalizedPath('/data/drugs', lang)}`,
+      item: toCanonicalUrl(getLocalizedPath('/data/drugs', lang)),
     },
     {
       '@type': 'ListItem',
       position: 3,
       name: drugName,
-      item: `https://adhd-db.com${getLocalizedPath(`/data/drugs/${drug.id}`, lang)}`,
+      item: toCanonicalUrl(getLocalizedPath(`/data/drugs/${drug.id}`, lang)),
     },
   ],
 };

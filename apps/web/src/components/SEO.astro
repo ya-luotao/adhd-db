@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../i18n/translations';
+import { SITE_URL, toAssetUrl, toCanonicalUrl, toHreflang } from '../lib/site';
 
 interface Props {
   title: string;
@@ -25,9 +26,9 @@ const {
   structuredData,
 } = Astro.props;
 
-const siteUrl = 'https://adhd-db.com';
-const fullCanonicalUrl = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
-const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const siteUrl = (Astro.site?.toString() || SITE_URL).replace(/\/$/, '');
+const fullCanonicalUrl = toCanonicalUrl(canonicalUrl, siteUrl);
+const fullOgImage = toAssetUrl(ogImage, siteUrl);
 
 // Build structured data JSON
 const structuredDataJson = structuredData ? JSON.stringify(structuredData) : null;
@@ -55,10 +56,14 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData) : nul
 <meta name="twitter:image" content={fullOgImage} />
 
 <!-- Hreflang Tags -->
-{alternates.map(({ lang: l, path }) => (
-  <link rel="alternate" hreflang={l} href={`${siteUrl}${path}`} />
-))}
-<link rel="alternate" hreflang="x-default" href={`${siteUrl}${alternates.find(a => a.lang === 'en')?.path || '/'}`} />
+{alternates.length > 0 && (
+  <>
+    {alternates.map(({ lang: l, path }) => (
+      <link rel="alternate" hreflang={toHreflang(l)} href={toCanonicalUrl(path, siteUrl)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={toCanonicalUrl(alternates.find(a => a.lang === 'en')?.path || '/', siteUrl)} />
+  </>
+)}
 
 <!-- Structured Data -->
 {structuredDataJson && (

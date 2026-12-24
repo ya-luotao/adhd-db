@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getDrugs, getRegions, getCategoryList, getLocalizedValue } from '../../lib/data';
+import { SITE_URL } from '../../lib/site';
 
 export const prerender = true;
 
@@ -100,7 +101,7 @@ REST APIは \`/api/v1/\` で利用可能:
 
 ## 連絡先
 
-- ウェブサイト: https://adhd-db.com
+- ウェブサイト: ${SITE_URL}
 - GitHub: https://github.com/ya-luotao/adhd-db
 `;
 

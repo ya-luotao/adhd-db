@@ -1,6 +1,7 @@
 ---
 import { languages, type Lang } from '../i18n/translations';
 import { getLangFromUrl, useTranslations, getLocalizedPath, getAlternateLinks } from '../i18n/utils';
+import { SITE_URL, toAssetUrl, toCanonicalUrl } from '../lib/site';
 import SEO from '../components/SEO.astro';
 import '../styles/tokens.css';
 
@@ -28,8 +29,8 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'ADHD-DB',
-  url: 'https://adhd-db.com',
-  logo: 'https://adhd-db.com/favicon.svg',
+  url: SITE_URL,
+  logo: toAssetUrl('/favicon.svg'),
   description: 'A comprehensive database of ADHD-related information with multi-region regulatory data.',
 };
 
@@ -38,11 +39,11 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'ADHD-DB',
-  url: 'https://adhd-db.com',
+  url: SITE_URL,
   inLanguage: ['en', 'zh-Hans', 'zh-Hant', 'ja'],
   potentialAction: {
     '@type': 'SearchAction',
-    target: 'https://adhd-db.com/data/drugs?q={search_term_string}',
+    target: toCanonicalUrl('/data/drugs?q={search_term_string}'),
     'query-input': 'required name=search_term_string',
   },
 };

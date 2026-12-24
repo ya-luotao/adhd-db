@@ -1,6 +1,7 @@
 ---
 import { getDrugs, getRegions, getLocalizedValue, type TravelStatus } from '../../../lib/data';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../../i18n/utils';
+import SEO from '../../../components/SEO.astro';
 
 export const prerender = true;
 
@@ -51,6 +52,8 @@ const alternates = [
   { lang: 'ja', path: '/ja/tools/region-checker' },
   { lang: 'zh-TW', path: '/zh-TW/tools/region-checker' },
 ];
+
+const canonicalPath = alternates.find(a => a.lang === lang)?.path || '/tools/region-checker';
 ---
 
 <!doctype html>
@@ -64,9 +67,13 @@ const alternates = [
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <meta name="generator" content={Astro.generator} />
     <title>{t('tools.regionChecker.title')} | ADHD-DB</title>
-    {alternates.map(({ lang: l, path }) => (
-      <link rel="alternate" hreflang={l} href={path} />
-    ))}
+    <SEO
+      title={`${t('tools.regionChecker.title')} | ADHD-DB`}
+      description={t('tools.regionChecker.description')}
+      lang={lang}
+      canonicalUrl={canonicalPath}
+      alternates={alternates}
+    />
   </head>
   <body>
     <div class="page">
